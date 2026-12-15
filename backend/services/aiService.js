@@ -266,13 +266,13 @@ async function executeOperation({ operation, params = {}, user, confirm = false 
       const report = await salesService.getSalesReport({
         startDate: params.startDate,
         endDate: params.endDate,
-        limit: 10,
+        limit: 500,
       });
       return {
         ok: true,
         operation,
-        data: report.summary,
-        reply: `Sales Summary: **${report.summary.totalOrders}** orders, **${report.summary.totalQuantitySold}** units sold, totaling **$${report.summary.totalRevenue.toLocaleString()}** in revenue.`,
+        data: report.productSummary.slice(0, 5),
+        reply: `Sales Summary: **${report.summary.totalOrders}** orders, **${report.summary.totalQuantitySold}** units sold, totaling **$${report.summary.totalRevenue.toLocaleString()}** in revenue. Top 5 selling products:`,
       };
     }
 
@@ -378,14 +378,30 @@ async function processAiPrompt({ prompt, history = [], user, pendingAction = nul
   const fullPrompt = `${SYSTEM_INSTRUCTIONS}\n\nRecent conversation context:\n${recentContext || 'None'}\n\nCurrent user prompt:\n${prompt}`;
 
   const modelName = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
-  const response = await ai.models.generateContent({
-    model: modelName,
-    contents: fullPrompt,
-    config: {
-      responseMimeType: 'application/json',
-      temperature: 0.1,
-    },
-  });
+  let response = null;
+  let lastError = null;
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    try {
+      response = await ai.models.generateContent({
+        model: modelName,
+        contents: fullPrompt,
+        config: {
+          responseMimeType: 'application/json',
+          temperature: 0.1,
+        },
+      });
+      break;
+    } catch (err) {
+      lastError = err;
+      const status = err?.status || err?.code;
+      if ((status === 503 || status === 429) && attempt < 3) {
+        await new Promise((r) => setTimeout(r, attempt * 800));
+        continue;
+      }
+      throw err;
+    }
+  }
+  if (!response) throw lastError;
 
   const parsed = parseGeminiJson(response.text);
   const operation = String(parsed.operation || 'help').trim();
