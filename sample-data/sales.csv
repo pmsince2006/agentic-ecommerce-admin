@@ -1,0 +1,13 @@
+OrderID,SKU,ProductName,Category,Size,Quantity,UnitPrice,TotalAmount,SaleDate
+ORD-SAMPLE-2001,SL-RUN-101,AeroStride Pegasus 41,Running Shoes,US 8,1,140,140,2026-12-15
+ORD-SAMPLE-2002,SL-RUN-102,VaporPulse Carbon Racer 3,Running Shoes,US 8,2,250,500,2026-12-14
+ORD-SAMPLE-2003,SL-RUN-103,TerraGrip Trail Shield,Running Shoes,US 8,3,160,480,2026-12-13
+ORD-SAMPLE-2004,SL-RUN-104,CloudFlex Tempo Glide,Running Shoes,US 8,4,135,540,2026-12-12
+ORD-SAMPLE-2005,SL-RUN-105,Infinity Cushion Max 4,Running Shoes,US 8,1,165,165,2026-12-11
+ORD-SAMPLE-2006,SL-BSK-201,CourtFlight Pro Low,Basketball Shoes,US 9,2,155,310,2026-12-10
+ORD-SAMPLE-2007,SL-BSK-202,ApexDunk High Impact,Basketball Shoes,US 9,3,175,525,2026-12-09
+ORD-SAMPLE-2008,SL-BSK-203,SkyRise Playmaker 2,Basketball Shoes,US 9,4,130,520,2026-12-08
+ORD-SAMPLE-2009,SL-BSK-204,RimForce Elite Mid,Basketball Shoes,US 9,1,185,185,2026-12-07
+ORD-SAMPLE-2010,SL-LIF-301,MetroClassic Air 90,Lifestyle Sneakers,US 8,2,130,260,2026-12-06
+ORD-SAMPLE-2011,SL-LIF-302,UrbanCourt Force Low,Lifestyle Sneakers,US 8,3,115,345,2026-12-05
+ORD-SAMPLE-2012,SL-LIF-303,RetroDunk Varsity Pack,Lifestyle Sneakers,US 8,4,120,480,2026-12-04
