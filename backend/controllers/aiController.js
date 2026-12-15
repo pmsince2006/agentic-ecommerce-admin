@@ -3,7 +3,7 @@ const aiService = require('../services/aiService');
 exports.getAiStatus = (req, res) => {
   res.json({
     configured: aiService.isGeminiConfigured(),
-    model: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
+    model: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
   });
 };
 

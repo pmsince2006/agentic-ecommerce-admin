@@ -377,7 +377,7 @@ async function processAiPrompt({ prompt, history = [], user, pendingAction = nul
 
   const fullPrompt = `${SYSTEM_INSTRUCTIONS}\n\nRecent conversation context:\n${recentContext || 'None'}\n\nCurrent user prompt:\n${prompt}`;
 
-  const modelName = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+  const modelName = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
   const response = await ai.models.generateContent({
     model: modelName,
     contents: fullPrompt,
