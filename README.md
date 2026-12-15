@@ -6,11 +6,12 @@ A full-stack university assessment project implementing an athletic e-commerce a
 
 ---
 
-## Live Deployment Links (Placeholders)
+## Live Deployment Links
 
-- **Frontend (Vercel):** `https://your-project.vercel.app`
-- **Backend API (Render):** `https://your-backend.onrender.com`
-- **MCP Server (Render):** `https://your-mcp-server.onrender.com/mcp`
+- **Public GitHub Repository:** https://github.com/pmsince2006/agentic-ecommerce-admin
+- **Frontend Admin Dashboard (Vercel):** https://agentic-ecommerce-admin-kappa.vercel.app
+- **Backend API (Render):** https://agentic-ecommerce-backend-qzm6.onrender.com (Health check: `/api/health`)
+- **MCP Server (Render):** https://agentic-ecommerce-mcp-i53p.onrender.com/mcp (Health check: `/health`)
 
 ---
 
@@ -79,7 +80,7 @@ Copy `.env.example` values into service-specific `.env` files (never commit `.en
 MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/agentic-ecommerce?retryWrites=true&w=majority
 JWT_SECRET=replace_with_a_long_random_secret_string
 GEMINI_API_KEY=replace_with_your_google_gemini_api_key
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 PORT=5000
 FRONTEND_URL=http://localhost:5173
 ```
@@ -156,22 +157,22 @@ npm run build && npm start
 
 ## Agent-Facing JSON API Examples
 
-Create an Agent key in **AI Agents** (logged in as Admin), then send requests with `x-api-key`:
+Create an Agent key in **AI Agents** (logged in as Admin), then send requests with `x-api-key` (against `https://agentic-ecommerce-backend-qzm6.onrender.com` in production or `http://localhost:5000` locally):
 
 ```bash
 # Read products (works with read or write permission)
-curl -H "x-api-key: agk_your_key_here" http://localhost:5000/api/agent/products
+curl -H "x-api-key: <YOUR_AGENT_API_KEY>" https://agentic-ecommerce-backend-qzm6.onrender.com/api/agent/products
 
 # Read low-stock products
-curl -H "x-api-key: agk_your_key_here" http://localhost:5000/api/agent/inventory/low-stock
+curl -H "x-api-key: <YOUR_AGENT_API_KEY>" https://agentic-ecommerce-backend-qzm6.onrender.com/api/agent/inventory/low-stock
 
 # Read sales summary
-curl -H "x-api-key: agk_your_key_here" http://localhost:5000/api/agent/sales
+curl -H "x-api-key: <YOUR_AGENT_API_KEY>" https://agentic-ecommerce-backend-qzm6.onrender.com/api/agent/sales
 
 # Update inventory (requires write permission)
-curl -X POST http://localhost:5000/api/agent/inventory/update \
+curl -X POST https://agentic-ecommerce-backend-qzm6.onrender.com/api/agent/inventory/update \
   -H "Content-Type: application/json" \
-  -H "x-api-key: agk_your_write_key_here" \
+  -H "x-api-key: <YOUR_WRITE_AGENT_API_KEY>" \
   -d '{"sku":"SL-RUN-101","mode":"increase","quantity":5,"reason":"Agent replenishment"}'
 ```
 
@@ -186,21 +187,21 @@ The MCP server exposes 5 tools over Streamable HTTP at `POST /mcp`:
 4. `get_sales_summary`
 5. `update_inventory`
 
-### Sample MCP Client Configuration
+### Sample MCP Client Configuration (Production)
 ```json
 {
   "mcpServers": {
     "agentic-ecommerce": {
       "type": "streamable-http",
-      "url": "http://localhost:5001/mcp",
+      "url": "https://agentic-ecommerce-mcp-i53p.onrender.com/mcp",
       "headers": {
-        "x-api-key": "agk_your_generated_agent_api_key"
+        "x-api-key": "<YOUR_AGENT_API_KEY>"
       }
     }
   }
 }
 ```
-*(You can also configure `AGENT_API_KEY` directly in `mcp-server/.env` if your MCP client does not send custom headers.)*
+*(For local development, point `"url"` to `http://localhost:5001/mcp`. You can also configure `AGENT_API_KEY` directly in the server's environment variables if your MCP client does not send custom headers.)*
 
 ---
 
@@ -219,5 +220,5 @@ This repository includes `render.yaml`:
 
 ### 3. Frontend on Vercel
 1. Import the repository in Vercel with Root Directory set to `frontend`.
-2. Add environment variable `VITE_API_URL=https://your-backend.onrender.com/api`.
+2. Add environment variable `VITE_API_URL=https://agentic-ecommerce-backend-qzm6.onrender.com/api`.
 3. `frontend/vercel.json` is preconfigured for React Router SPA rewrites.
